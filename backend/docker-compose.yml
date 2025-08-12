@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:latest
+    container_name: vipers_postgres
+    environment:
+      POSTGRES_USER: vipers
+      POSTGRES_PASSWORD: vipers123
+      POSTGRES_DB: vipersdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:

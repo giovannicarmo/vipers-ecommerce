@@ -1,0 +1,8 @@
+#general
+.vscode
+
+#backend
+[Bb]in/
+[Oo]bj/
+
+#frontend
