@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using VipersECommerceApi.Data;
 using VipersECommerceApi.Models;
-using VipersECommerceApi.Repositories.Interfaces;
+using VipersECommerceApi.Repositories;
 
 namespace VipersECommerceApi.Repositories;
 

@@ -4,9 +4,6 @@ namespace VipersECommerceApi.Repositories;
 
 public interface IProductRepository
 {
-    Task<Product> CreateAsync(Product product);
-    Task<Product?> GetAsync(int id);
-    Task<IEnumerable<Product>> GetAllAsync();
-
-    Task SaveChangesAsync();
+    Task<IEnumerable<Product>> CreateManyAsync(IEnumerable<Product> products);
+    Task<IEnumerable<Product>> GetAllByIdsAsync(IEnumerable<int> ids);
 }

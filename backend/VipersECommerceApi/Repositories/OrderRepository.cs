@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using VipersECommerceApi.Data;
 using VipersECommerceApi.Models;
-using VipersECommerceApi.Repositories.Interfaces;
+using VipersECommerceApi.Repositories;
 
 namespace VipersECommerceApi.Repositories;
 
@@ -17,6 +17,7 @@ public class OrderRepository : IOrderRepository
     public async Task<Order> CreateAsync(Order order)
     {
         await _context.Orders.AddAsync(order);
+        await _context.SaveChangesAsync();
         return order;
     }
 
@@ -26,10 +27,5 @@ public class OrderRepository : IOrderRepository
               .ThenInclude(op => op.Product)
               .Where(o => o.CustomerId == customerId)
               .ToListAsync();
-
-    public async Task SaveChangesAsync()
-    {
-        await _context.SaveChangesAsync();
-    }
 }
 

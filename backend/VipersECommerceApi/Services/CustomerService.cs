@@ -2,7 +2,7 @@ using AutoMapper;
 using VipersECommerceApi.Exceptions;
 using VipersECommerceApi.Models;
 using VipersECommerceApi.Models.DTOs;
-using VipersECommerceApi.Repositories.Interfaces;
+using VipersECommerceApi.Repositories;
 
 namespace VipersECommerceApi.Services;
 
@@ -24,10 +24,15 @@ public class CustomerService : ICustomerService
         _customerRepository = customerRepository;
     }
 
-    public Task<CustomerDto> GetByIdAsync(int id)
+    public async Task<Customer?> GetByIdAsync(int id)
     {
-        var customer = _customerRepository.GetByIdAsync(id);
-        return _mapper.Map<Task<CustomerDto>>(customer);
+        return await _customerRepository.GetByIdAsync(id);
+    }
+
+    public async Task<CustomerDto> GetDtoByIdAsync(int id)
+    {
+        var customer = await _customerRepository.GetByIdAsync(id);
+        return _mapper.Map<CustomerDto>(customer);
     }
 
     public async Task<CustomerDto> LoginOrRegisterAsync(CustomerDto customerDto)
@@ -46,7 +51,7 @@ public class CustomerService : ICustomerService
             existingCustomer = await RegisterAsync(customerDto);
         }
 
-        _logger.LogInformation("User {0} uccessfully logged in or registered.", customerDto.Email);
+        _logger.LogInformation("User {0} successfully logged in or registered.", customerDto.Email);
         return _mapper.Map<CustomerDto>(existingCustomer);
     }
 

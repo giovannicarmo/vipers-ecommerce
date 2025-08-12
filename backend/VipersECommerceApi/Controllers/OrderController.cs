@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using VipersECommerceApi.Exceptions;
 using VipersECommerceApi.Models.DTOs;
 using VipersECommerceApi.Services;
 
@@ -23,10 +24,31 @@ public class OrderController : ControllerBase
         {
             return await _orderService.ConcludeAsync(order);
         }
-        catch (Exception)
+        catch (BusinessException e)
         {
+            return StatusCode(StatusCodes.Status401Unauthorized, e.Message);
+        }
+        catch (ValidationException e)
+        {
+            return StatusCode(StatusCodes.Status422UnprocessableEntity, e.Message);
+        }
+        catch (Exception e)
+        {
+            return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
+        }
+    }
 
-            throw;
+    [HttpGet("customer/{customerId}")]
+    public async Task<ActionResult<IEnumerable<OrderDto>>> GetByCustomerIdAsync(int customerId)
+    {
+        try
+        {
+            var orders = await _orderService.GetByCustomerIdAsync(customerId);
+            return Ok(orders);
+        }
+        catch (Exception e)
+        {
+            return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
         }
     }
 }

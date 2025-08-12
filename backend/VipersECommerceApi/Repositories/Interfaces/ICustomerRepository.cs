@@ -1,6 +1,6 @@
 using VipersECommerceApi.Models;
 
-namespace VipersECommerceApi.Repositories.Interfaces;
+namespace VipersECommerceApi.Repositories;
 
 public interface ICustomerRepository
 {
