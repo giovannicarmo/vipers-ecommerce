@@ -3,12 +3,13 @@ using VipersECommerceApi.Exceptions;
 using VipersECommerceApi.Models;
 using VipersECommerceApi.Models.DTOs;
 using VipersECommerceApi.Repositories;
+using VipersECommerceApi.Repositories.Interfaces;
 
 namespace VipersECommerceApi.Services;
 
 public class CustomerService : ICustomerService
 {
-    ILogger<CustomerService> _logger;
+    private readonly ILogger<CustomerService> _logger;
     private readonly IMapper _mapper;
     private readonly ICustomerRepository _customerRepository;
 

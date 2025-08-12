@@ -22,6 +22,9 @@ public class Startup
         services.AddAutoMapper(cfg =>
         {
             cfg.CreateMap<Customer, CustomerDto>();
+            cfg.CreateMap<Order, OrderDto>();
+            cfg.CreateMap<Product, ProductDto>();
+            cfg.CreateMap<OrderProduct, OrderProductDto>();
         });
     }
 
