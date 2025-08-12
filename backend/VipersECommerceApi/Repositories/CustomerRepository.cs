@@ -1,0 +1,24 @@
+using Microsoft.EntityFrameworkCore;
+using VipersECommerceApi.Data;
+using VipersECommerceApi.Models;
+
+namespace VipersECommerceApi.Repositories;
+
+public class CustomerRepository : ICustomerRepository
+{
+    private readonly ApplicationDbContext _context;
+
+    public CustomerRepository(ApplicationDbContext context)
+    {
+        _context = context;
+    }
+
+    public async Task<Customer?> GetByEmailAsync(string email) => await _context.Customers.FirstOrDefaultAsync(c => c.Email == email);
+
+    public async Task<Customer> CreateAsync(Customer customer)
+    {
+        await _context.Customers.AddAsync(customer);
+        await _context.SaveChangesAsync();
+        return customer;
+    }
+}

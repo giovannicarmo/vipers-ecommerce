@@ -1,0 +1,43 @@
+using VipersECommerceApi.Config;
+using VipersECommerceApi.Models;
+using VipersECommerceApi.Models.DTOs;
+
+namespace VipersECommerceApi;
+
+public class Startup
+{
+    public IConfiguration Configuration { get; }
+
+    public Startup(IConfiguration configuration)
+    {
+        Configuration = configuration;
+    }
+
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddControllers();
+        services.AddDbConfig(Configuration);
+        services.AddDependencyInjectionConfig();
+
+        services.AddAutoMapper(cfg =>
+        {
+            cfg.CreateMap<Customer, CustomerDto>();
+        });
+    }
+
+    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+    {
+        if (env.IsDevelopment())
+        {
+            app.UseDeveloperExceptionPage();
+        }
+
+        app.UseRouting();
+
+        app.UseEndpoints(endpoints =>
+        {
+            endpoints.MapControllers();
+            endpoints.MapGet("/", () => "API is running 🚀");
+        });
+    }
+}
