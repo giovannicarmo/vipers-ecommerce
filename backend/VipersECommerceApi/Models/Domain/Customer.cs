@@ -23,7 +23,7 @@ public class Customer
 
     private static void Validate(string name, string email)
     {
-        if (string.IsNullOrEmpty(name) || !name.IsAnValidName())
+        if (string.IsNullOrEmpty(name) || name.Length < 3 || !name.IsAnValidName())
         {
             throw new ValidationException("Invalid name");
         }
