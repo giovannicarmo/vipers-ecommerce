@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using VipersECommerceApi.Data;
 using VipersECommerceApi.Models;
+using VipersECommerceApi.Repositories.Interfaces;
 
 namespace VipersECommerceApi.Repositories;
 
@@ -12,6 +13,8 @@ public class CustomerRepository : ICustomerRepository
     {
         _context = context;
     }
+
+    public async Task<Customer?> GetByIdAsync(int id) => await _context.Customers.FindAsync(id);
 
     public async Task<Customer?> GetByEmailAsync(string email) => await _context.Customers.FirstOrDefaultAsync(c => c.Email == email);
 

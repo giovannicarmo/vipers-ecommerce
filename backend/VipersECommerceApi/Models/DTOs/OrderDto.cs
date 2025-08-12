@@ -6,5 +6,5 @@ public class OrderDto
     public int CustomerId { get; set; }
     public DateTime CreatedAt { get; set; }
     public CustomerDto Customer { get; set; }
-    List<OrderProductDto> OrderProducts { get; set; }
+    public List<OrderProductDto> OrderProducts { get; set; }
 }

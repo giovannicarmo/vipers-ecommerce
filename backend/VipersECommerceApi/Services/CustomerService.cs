@@ -2,7 +2,6 @@ using AutoMapper;
 using VipersECommerceApi.Exceptions;
 using VipersECommerceApi.Models;
 using VipersECommerceApi.Models.DTOs;
-using VipersECommerceApi.Repositories;
 using VipersECommerceApi.Repositories.Interfaces;
 
 namespace VipersECommerceApi.Services;
@@ -23,6 +22,12 @@ public class CustomerService : ICustomerService
         _logger = logger;
         _mapper = mapper;
         _customerRepository = customerRepository;
+    }
+
+    public Task<CustomerDto> GetByIdAsync(int id)
+    {
+        var customer = _customerRepository.GetByIdAsync(id);
+        return _mapper.Map<Task<CustomerDto>>(customer);
     }
 
     public async Task<CustomerDto> LoginOrRegisterAsync(CustomerDto customerDto)

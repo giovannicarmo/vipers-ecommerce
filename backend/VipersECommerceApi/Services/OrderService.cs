@@ -1,5 +1,7 @@
 using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using VipersECommerceApi.Data;
+using VipersECommerceApi.Exceptions;
 using VipersECommerceApi.Models;
 using VipersECommerceApi.Models.DTOs;
 using VipersECommerceApi.Repositories.Interfaces;
@@ -12,15 +14,15 @@ public class OrderService : IOrderService
     private readonly ILogger<OrderService> _logger;
     private readonly IMapper _mapper;
     private readonly IOrderRepository _orderRepo;
-    private readonly IOrderProductRepository _orderProductRepo;
-    private readonly ApplicationDbContext _context;
+    private readonly ICustomerService _customerService;
+    private readonly DbContext _context;
 
-    public OrderService(ILogger<OrderService> logger, IMapper mapper, IOrderRepository orderRepo, IOrderProductRepository orderProductRepo, ApplicationDbContext context)
+    public OrderService(ILogger<OrderService> logger, IMapper mapper, IOrderRepository orderRepo, ICustomerService customerService, DbContext context)
     {
         _logger = logger;
         _mapper = mapper;
         _orderRepo = orderRepo;
-        _orderProductRepo = orderProductRepo;
+        _customerService = customerService;
         _context = context;
     }
 
@@ -32,37 +34,62 @@ public class OrderService : IOrderService
         return _mapper.Map<IEnumerable<OrderDto>>(orders);
     }
 
-
-
-    public async Task<OrderDto> ConcludeAsync(OrderDto order)
+    public async Task<OrderDto> ConcludeAsync(OrderDto dto)
     {
-        using var transaction = await _context.Database.BeginTransactionAsync();
+        await using var transaction = await _context.Database.BeginTransactionAsync();
 
         try
         {
-            // ✅ Run validations before saving
-            // if (orderProducts == null || !orderProducts.Any())
-            //     throw new Exception("Order must have at least one product.");
+            var customer = await _customerService.GetByIdAsync(dto.Customer.Id)
+                ?? throw new ValidationException("Customer not found.");
 
-            await _context.Orders.AddAsync(order);
-            await _context.SaveChangesAsync(); // Still inside the transaction
+            // ✅ Get all product IDs from order DTO
+            var productIds = dto.OrderProducts.Select(op => op.Product.Id).ToList();
 
-            foreach (var op in orderProducts)
+            // ✅ Fetch existing products from DB in one go
+            var existingProducts = await _context.Products
+                .Where(p => productIds.Contains(p.Id))
+                .ToListAsync();
+
+            // ✅ Find products that are missing in DB
+            var missingProductsDtos = dto.OrderProducts
+                .Select(op => op.Product)
+                .Where(pd => !existingProducts.Any(ep => ep.Id == pd.Id))
+                .ToList();
+
+            // ✅ Map missing products and add in bulk
+            var newProducts = _mapper.Map<List<Product>>(missingProductsDtos);
+            if (newProducts.Any())
             {
-                op.OrderId = order.Id;
-                await _context.OrderProducts.AddAsync(op);
+                await _context.Products.AddRangeAsync(newProducts);
+                await _context.SaveChangesAsync(); // one save for all new products
+                existingProducts.AddRange(newProducts); // track them together
             }
 
-            await _context.SaveChangesAsync(); // Persist all products in transaction
+            // ✅ Build OrderProducts linking to tracked Product entities
+            var orderProducts = dto.OrderProducts.Select(opDto => new OrderProduct
+            {
+                ProductId = opDto.Product.Id,
+                Product = existingProducts.First(p => p.Id == opDto.Product.Id),
+                Quantity = opDto.Quantity
+            }).ToList();
 
-            await transaction.CommitAsync(); // ✅ Commit if everything is OK
+            // ✅ Create and save order
+            var newOrder = new Order(customer, orderProducts);
+            await _context.Orders.AddAsync(newOrder);
+            await _context.SaveChangesAsync(); // saves order + orderProducts
 
-            return order;
+            // ✅ Commit transaction
+            await transaction.CommitAsync();
+
+            return _mapper.Map<OrderDto>(newOrder);
         }
         catch
         {
-            await transaction.RollbackAsync(); // ❌ Undo all DB changes
+            await transaction.RollbackAsync();
             throw;
         }
     }
+
+
 }
