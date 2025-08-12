@@ -1,12 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
-namespace VipersECommerceApi.Services
+using VipersECommerceApi.Models.DTOs;
+
+namespace VipersECommerceApi.Services;
+
+public interface IOrderService
 {
-    public interface IOrderService
-    {
-
-    }
+    Task<OrderDto> ConcludeAsync(int orderId);
+    Task<List<OrderDto>> GetByCustomerIdAsync();
 }

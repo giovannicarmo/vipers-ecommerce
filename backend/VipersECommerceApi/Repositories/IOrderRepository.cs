@@ -1,12 +1,9 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using VipersECommerceApi.Models;
 
-namespace VipersECommerceApi.Repositories
+namespace VipersECommerceApi.Repositories;
+
+public interface IOrderRepository
 {
-    public interface IOrderRepository
-    {
-        
-    }
+    Task<Order> CreateAsync(Order order);
+    Task<IEnumerable<Order>> GetAllByCustomerIdAsync(int customerId);
 }
