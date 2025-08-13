@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\backend\VipersECommerceApi\VipersECommerceApi.csproj" />
+    <ProjectReference Include="..\..\VipersECommerceApi\VipersECommerceApi.csproj" />
   </ItemGroup>
 
 </Project>
