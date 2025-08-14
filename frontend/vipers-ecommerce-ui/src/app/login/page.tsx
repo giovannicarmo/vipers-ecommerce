@@ -2,14 +2,14 @@
 
 import React, { useState } from "react";
 import { UserType } from "../../types/UserType";
-import { useUser } from "@/contexts/UserContext";
 import { customerLogin } from "@/services/VipersApiService";
 import { AxiosError } from "axios";
+import { useUserStore } from "@/store/userStore";
 
 export default function LoginPage() {
   const userErrorsInitialState: UserType = { name: "", email: "" };
 
-  const userContext = useUser();
+  const { user, login } = useUserStore();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -39,7 +39,7 @@ export default function LoginPage() {
     if (Object.values(validationErrors).every((error) => error === "")) {
       await customerLogin({ name, email })
         .then((user) => {
-          userContext.login(user.name, user.email);
+          login(user);
           setSubmitted(true);
         })
         .catch((error: AxiosError) => {
@@ -60,7 +60,7 @@ export default function LoginPage() {
     }, 1000);
   };
 
-  if (submitted || userContext.user) {
+  if (submitted || user) {
     redirectToHome();
     return (
       <div style={{ maxWidth: 400, margin: "2rem auto", textAlign: "center" }}>

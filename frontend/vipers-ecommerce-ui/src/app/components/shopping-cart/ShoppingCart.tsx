@@ -1,15 +1,18 @@
 "use client";
 
 import React from "react";
-import { useCartStore } from "@/store";
-import { ShoppingCartIcon } from "@heroicons/react/24/solid";
+import { useCartStore } from "@/store/cartStore";
 import {
   Dialog,
   DialogBackdrop,
   DialogPanel,
   DialogTitle,
 } from "@headlessui/react";
-import { XMarkIcon } from "@heroicons/react/24/outline";
+import {
+  ShoppingCartIcon,
+  XMarkIcon,
+  TrashIcon,
+} from "@heroicons/react/24/solid";
 import Image from "next/image";
 
 const ShoppingCart: React.FC = () => {
@@ -26,9 +29,11 @@ const ShoppingCart: React.FC = () => {
           aria-hidden="true"
           className="size-8  text-gray-300 hover:text-white"
         />
-        <span className="bg-teal-600 text-white text-sm font-bold rounded-full h-5 w-5 flex items-center justify-center absolute top-0 right-0">
-          {cart?.orderProducts.length}
-        </span>
+        {cart && cart.orderProducts.length > 0 && (
+          <span className="bg-teal-600 text-white text-sm font-bold rounded-full h-5 w-5 flex items-center justify-center absolute top-0 right-0">
+            {cart.orderProducts.length}
+          </span>
+        )}
       </button>
 
       <Dialog open={isOpen} onClose={toggleCart} className="relative z-10">
@@ -99,12 +104,14 @@ const ShoppingCart: React.FC = () => {
                                     <div className="flex">
                                       <button
                                         type="button"
-                                        className="font-medium text-indigo-600 hover:text-indigo-500"
                                         onClick={() =>
                                           removeFromCart(op.product.id)
                                         }
                                       >
-                                        Remove
+                                        <TrashIcon
+                                          className="h-5 w-5 text-red-500"
+                                          aria-hidden="true"
+                                        />
                                       </button>
                                     </div>
                                   </div>
@@ -122,14 +129,16 @@ const ShoppingCart: React.FC = () => {
                       <p>Subtotal</p>
                       <p>
                         $
-                        {cart!.orderProducts.length > 0 ? cart?.totalAmount : 0}
+                        {cart && cart.orderProducts.length > 0
+                          ? cart?.totalAmount
+                          : 0}
                       </p>
                     </div>
                     <div className="mt-6">
                       <button
                         type="button"
                         className="w-full rounded-md border border-transparent bg-indigo-600 px-6 py-3 text-base font-medium text-white shadow-xs hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
-                        disabled={cart?.orderProducts.length === 0}
+                        disabled={!cart || cart?.orderProducts.length === 0}
                         // onClick={() => toggleCheckout()}
                       >
                         Checkout

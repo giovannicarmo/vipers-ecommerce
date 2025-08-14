@@ -1,14 +1,16 @@
 "use client";
 
-import { useUser } from "@/contexts/UserContext";
 import React from "react";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { UserCircleIcon } from "@heroicons/react/24/solid";
+import { useUserStore } from "@/store/userStore";
+import { useCartStore } from "@/store/cartStore";
 
 const UserMenu: React.FC = () => {
-  const userContext = useUser();
+  const { user, logout } = useUserStore();
+  const { clearCart } = useCartStore();
 
-  if (!userContext.user) {
+  if (!user) {
     return (
       <Menu as="div" className="relative ml-3">
         <MenuItem>
@@ -36,12 +38,9 @@ const UserMenu: React.FC = () => {
         className="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-gray-800 py-1 outline -outline-offset-1 outline-white/10 transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
       >
         <MenuItem>
-          <a
-            href="#"
-            className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
-          >
-            Your profile
-          </a>
+          <h3 className="block px-4 py-2 text-sm text-gray-300 font-bold">
+            Hello, {user.name}!
+          </h3>
         </MenuItem>
         <MenuItem>
           <a
@@ -53,7 +52,7 @@ const UserMenu: React.FC = () => {
         </MenuItem>
         <MenuItem>
           <span
-            onClick={() => userContext.logout()}
+            onClick={() => [clearCart(), logout()]}
             className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
           >
             Sign out

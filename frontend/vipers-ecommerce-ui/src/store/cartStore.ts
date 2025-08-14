@@ -1,8 +1,9 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { OrderProductType, OrderType } from './types/OrderType';
-import { ProductType } from './types/ProductType';
-import { UserType } from './types/UserType';
+import { OrderType } from '../types/OrderType';
+import { ProductType } from '../types/ProductType';
+
+const CART_STORAGE_KEY = 'cart-storage';
 
 type CartState = {
     cart: OrderType | null;
@@ -11,7 +12,7 @@ type CartState = {
     addToCart: (product: ProductType) => void;
     removeFromCart: (productId: number) => void;
     // submitOrder: () => void;
-    // orderStatus: string;
+    clearCart: () => void;
 };
 
 export const useCartStore = create<CartState>()(
@@ -32,10 +33,7 @@ export const useCartStore = create<CartState>()(
                         }
                         state.cart.totalAmount += product.price;
                     } else {
-                        const loggedUser: UserType = JSON.parse(localStorage.getItem('user') || '{}');
-
                         state.cart = { 
-                            customerId: loggedUser.id ?? null, 
                             orderProducts: [{ product, quantity: 1 }], 
                             totalAmount: product.price 
                         };
@@ -53,9 +51,14 @@ export const useCartStore = create<CartState>()(
                     }
                     return { cart: state.cart };
                 }),
+            clearCart: () => 
+                set(state => {
+                    state.cart = null;
+                    return { cart: state.cart };
+                }),
         }),
         {
-            name: 'cart-storage',
+            name: CART_STORAGE_KEY,
         }
     )
 )

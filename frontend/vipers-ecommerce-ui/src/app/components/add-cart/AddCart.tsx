@@ -1,6 +1,6 @@
 "use client";
 
-import { useCartStore } from "@/store";
+import { useCartStore } from "@/store/cartStore";
 import { ProductType } from "@/types/ProductType";
 import React from "react";
 
