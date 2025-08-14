@@ -6,6 +6,7 @@ import {
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import ShoppingCart from "../shopping-cart/ShoppingCart";
 import UserMenu from "../user-menu/UserMenu";
+import { Menu, MenuItem } from "@headlessui/react";
 
 const navigation = [
   { name: "Dashboard", href: "#", current: false },
@@ -49,6 +50,16 @@ export default function NavbarLayout() {
                 className="h-8 w-auto"
               />
             </div>
+            <Menu as="div" className="relative ml-3">
+              <MenuItem>
+                <a
+                  href="/products"
+                  className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5"
+                >
+                  Products
+                </a>
+              </MenuItem>
+            </Menu>
           </div>
           <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
             <ShoppingCart />
