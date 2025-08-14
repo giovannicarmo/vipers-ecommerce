@@ -55,7 +55,19 @@ public class CustomerService : ICustomerService
         return _mapper.Map<CustomerDto>(existingCustomer);
     }
 
-    private async Task<Customer> RegisterAsync(CustomerDto dto) => await _customerRepository.CreateAsync(new Customer(dto.Name, dto.Email));
+    private async Task<Customer> RegisterAsync(CustomerDto dto)
+    {
+        try
+        {
+            _logger.LogInformation("Attempting to register user with email: {Email}.", dto.Email);
+            return await _customerRepository.CreateAsync(new Customer(dto.Name, dto.Email));
+        }
+        catch (Exception e)
+        {
+            _logger.LogError("Error registering user with email: {Email} \n Cause: {ErrorMessage}", dto.Email, e);
+            throw;
+        }
+    }
 
     private async Task<Customer?> GetByEmailAsync(string email) => await _customerRepository.GetByEmailAsync(email);
 }

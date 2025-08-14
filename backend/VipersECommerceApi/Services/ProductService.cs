@@ -39,6 +39,6 @@ public class ProductService : IProductService
             await _productRepository.CreateManyAsync(newProducts);
         }
 
-        return existingProducts.Concat(newProducts).ToList();
+        return [.. existingProducts, .. newProducts];
     }
 }
