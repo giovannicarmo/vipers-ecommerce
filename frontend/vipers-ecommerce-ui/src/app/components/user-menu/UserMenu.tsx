@@ -44,10 +44,10 @@ const UserMenu: React.FC = () => {
         </MenuItem>
         <MenuItem>
           <a
-            href="#"
+            href="/orders"
             className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
           >
-            Settings
+            My Orders
           </a>
         </MenuItem>
         <MenuItem>

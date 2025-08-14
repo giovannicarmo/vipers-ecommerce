@@ -26,3 +26,12 @@ export async function concludeOrder(order: OrderType): Promise<OrderType> {
   }
 }
 
+export async function getCustomerOrdersById(userId: number): Promise<OrderType[]> {
+  try {
+    const response = await api.get(`/order/customer/${userId}`);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+

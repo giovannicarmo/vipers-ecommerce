@@ -6,4 +6,5 @@ public class OrderDto
     public int CustomerId { get; set; }
     public DateTime CreatedAt { get; set; }
     public List<OrderProductDto> OrderProducts { get; set; }
+    public decimal TotalAmount { get; set; }
 }
