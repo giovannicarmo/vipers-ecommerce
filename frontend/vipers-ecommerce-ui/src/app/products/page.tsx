@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ProductType } from "../../../types/ProductType";
+import { ProductType } from "../../types/ProductType";
 import ProductCard from "../components/product-card/ProductCard";
 
 const PRODUCTS_API = "https://fakestoreapi.com/products";

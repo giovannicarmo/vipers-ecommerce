@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { UserType } from "../../../types/UserType";
+import { UserType } from "../../types/UserType";
 import { useUser } from "@/contexts/UserContext";
 import { customerLogin } from "@/services/VipersApiService";
 import { AxiosError } from "axios";

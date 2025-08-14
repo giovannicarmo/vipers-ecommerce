@@ -7,7 +7,7 @@ import React, {
   ReactNode,
   useEffect,
 } from "react";
-import { UserType } from "../../types/UserType";
+import { UserType } from "../types/UserType";
 
 type UserContextType = {
   user: UserType | null;

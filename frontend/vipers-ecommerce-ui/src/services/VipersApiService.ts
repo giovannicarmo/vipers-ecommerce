@@ -1,5 +1,5 @@
 import axios from "axios";
-import { UserType } from "../../types/UserType";
+import { UserType } from "../types/UserType";
 
 const api = axios.create({
   //FIXME: Configure .env
