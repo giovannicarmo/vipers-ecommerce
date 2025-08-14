@@ -15,16 +15,14 @@ public class OrderService : IOrderService
     private readonly IOrderRepository _orderRepo;
     private readonly ICustomerService _customerService;
     private readonly IProductService _productService;
-    private readonly DbContext _context;
 
-    public OrderService(ILogger<OrderService> logger, IMapper mapper, IOrderRepository orderRepo, ICustomerService customerService, IProductService productService, DbContext context)
+    public OrderService(ILogger<OrderService> logger, IMapper mapper, IOrderRepository orderRepo, ICustomerService customerService, IProductService productService)
     {
         _logger = logger;
         _mapper = mapper;
         _orderRepo = orderRepo;
         _customerService = customerService;
         _productService = productService;
-        _context = context;
     }
 
 
@@ -38,43 +36,48 @@ public class OrderService : IOrderService
     public async Task<OrderDto> ConcludeAsync(OrderDto dto)
     {
         _logger.LogInformation("Concluding order for customer ID {CustomerId}", dto.CustomerId);
-        await using var transaction = await _context.Database.BeginTransactionAsync();
-
         try
         {
-            var customer = await _customerService.GetByIdAsync(dto.CustomerId);
+            var customer = await GetCustomerOrThrowAsync(dto.CustomerId);
+            var products = await _productService.GetAllAndCreateNewOnes(
+                [.. dto.OrderProducts.Select(op => op.Product)]
+            );
 
-            if (customer == null)
-            {
-                _logger.LogError("Customer with ID {CustomerId} not found.", dto.CustomerId);
-                throw new BusinessException("Customer not found.");
-            }
-
-            var products = await _productService.GetAllAndCreateNewOnes(dto.OrderProducts.Select(op => op.Product).ToList());
-
-            _logger.LogInformation("Creating order products for customer {CustomerId}", dto.CustomerId);
-            var orderProducts = dto.OrderProducts.Select(opDto => new OrderProduct
-            {
-                ProductId = opDto.Product.Id,
-                Product = products.First(p => p.Id == opDto.Product.Id),
-                Quantity = opDto.Quantity
-            }).ToList();
-
+            var orderProducts = BuildOrderProducts(dto, products);
             var newOrder = new Order(customer, orderProducts);
-            await _orderRepo.CreateAsync(newOrder);
 
-            await transaction.CommitAsync();
+            await _orderRepo.CreateAsync(newOrder);
 
             _logger.LogInformation("Order created successfully: {OrderId}", newOrder.Id);
             return _mapper.Map<OrderDto>(newOrder);
         }
         catch (Exception e)
         {
-            _logger.LogError("Error creating order for customer Id {CustomerId} \n Cause: {ErrorMessage}", dto.CustomerId, e.Message);
-            await transaction.RollbackAsync();
+            _logger.LogError(e, "Error creating order for customer Id {CustomerId}", dto.CustomerId);
             throw;
         }
     }
 
+    private async Task<Customer> GetCustomerOrThrowAsync(int customerId)
+    {
+        var customer = await _customerService.GetByIdAsync(customerId);
+        if (customer == null)
+            throw new BusinessException($"Customer with ID {customerId} not found.");
+        return customer;
+    }
 
+    private List<OrderProduct> BuildOrderProducts(OrderDto dto, IEnumerable<Product> products)
+    {
+        return [.. dto.OrderProducts.Select(opDto =>
+        {
+            var product = products.FirstOrDefault(p => p.Id == opDto.Product.Id)
+                ?? throw new BusinessException($"Product with ID {opDto.Product.Id} not found.");
+            return new OrderProduct
+            {
+                ProductId = product.Id,
+                Product = product,
+                Quantity = opDto.Quantity
+            };
+        })];
+    }
 }

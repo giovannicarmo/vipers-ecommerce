@@ -22,24 +22,15 @@ namespace VipersECommerceApi.UnitTests.Services
         private readonly Mock<IOrderRepository> _orderRepoMock = new();
         private readonly Mock<ICustomerService> _customerServiceMock = new();
         private readonly Mock<IProductService> _productServiceMock = new();
-        private readonly Mock<DbContext> _dbContextMock = new();
-        private readonly Mock<Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction> _transactionMock = new();
 
         private OrderService CreateService()
         {
-            var dbFacadeMock = new Mock<Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade>(_dbContextMock.Object);
-            dbFacadeMock.Setup(f => f.BeginTransactionAsync(default))
-                .ReturnsAsync(_transactionMock.Object);
-
-            _dbContextMock.SetupGet(c => c.Database).Returns(dbFacadeMock.Object);
-
             return new OrderService(
                 _loggerMock.Object,
                 _mapperMock.Object,
                 _orderRepoMock.Object,
                 _customerServiceMock.Object,
-                _productServiceMock.Object,
-                _dbContextMock.Object
+                _productServiceMock.Object
             );
         }
 
@@ -84,7 +75,6 @@ namespace VipersECommerceApi.UnitTests.Services
 
             // Act & Assert
             await Assert.ThrowsAsync<BusinessException>(() => service.ConcludeAsync(dto));
-            _transactionMock.Verify(t => t.RollbackAsync(default), Times.Once);
         }
 
         [Fact]
@@ -124,7 +114,6 @@ namespace VipersECommerceApi.UnitTests.Services
 
             // Assert
             Assert.Equal(mappedOrderDto, result);
-            _transactionMock.Verify(t => t.CommitAsync(default), Times.Once);
         }
 
         [Fact]
@@ -148,7 +137,6 @@ namespace VipersECommerceApi.UnitTests.Services
 
             // Act & Assert
             await Assert.ThrowsAsync<Exception>(() => service.ConcludeAsync(dto));
-            _transactionMock.Verify(t => t.RollbackAsync(default), Times.Once);
         }
     }
 }
