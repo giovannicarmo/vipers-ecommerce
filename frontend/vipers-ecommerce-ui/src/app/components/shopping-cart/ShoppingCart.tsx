@@ -135,7 +135,7 @@ const ShoppingCart: React.FC = () => {
                       <p>
                         $
                         {cart && cart.orderProducts.length > 0
-                          ? cart?.totalAmount
+                          ? normalizeNumberToString(cart?.totalAmount)
                           : 0}
                       </p>
                     </div>
