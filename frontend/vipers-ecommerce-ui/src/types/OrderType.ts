@@ -8,7 +8,7 @@ export type OrderType = {
   orderProducts: OrderProductType[];
 };
 
-export type OrderProductType = {
+type OrderProductType = {
   orderId?: number;
   product: ProductType;
   quantity: number;

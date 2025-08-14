@@ -1,5 +1,6 @@
 import axios from "axios";
 import { UserType } from "../types/UserType";
+import { OrderType } from "@/types/OrderType";
 
 const api = axios.create({
   //FIXME: Configure .env
@@ -9,7 +10,16 @@ const api = axios.create({
 
 export async function customerLogin(user: UserType): Promise<UserType> {
   try {
-    const response = await api.post("/customer/login", user); // just relative path
+    const response = await api.post("/customer/login", user);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function concludeOrder(order: OrderType): Promise<OrderType> {
+  try {
+    const response = await api.post("/order/conclude", order);
     return response.data;
   } catch (error) {
     throw error;

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { use, useMemo } from "react";
 import { useCartStore } from "@/store/cartStore";
 import {
   Dialog,
@@ -15,9 +15,39 @@ import {
 } from "@heroicons/react/24/solid";
 import Image from "next/image";
 import { normalizeNumberToString } from "@/utils/numberUtils";
+import { useUserStore } from "@/store/userStore";
+import { concludeOrder } from "@/services/VipersApiService";
+import { AxiosError } from "axios";
+import { OrderType } from "@/types/OrderType";
 
 const ShoppingCart: React.FC = () => {
-  const { toggleCart, isOpen, cart, removeFromCart } = useCartStore();
+  const { cart, isOpen, toggleCart, removeFromCart, clearCart } =
+    useCartStore();
+  const { user } = useUserStore();
+
+  const isCheckoutDisabled = useMemo(
+    () => !user || !cart || cart?.orderProducts.length === 0,
+    [user, cart]
+  );
+
+  const handleCheckout = async () => {
+    if (isCheckoutDisabled) {
+      return;
+    }
+
+    const requestBody: OrderType = { ...cart!, customerId: user!.id };
+
+    await concludeOrder(requestBody)
+      .then(() => {
+        toggleCart();
+        clearCart();
+        alert("Order has been concluded!");
+      })
+      .catch((error: AxiosError) => {
+        console.error("Error concluding order:", error);
+        alert(`Error concluding order: ${error.response?.statusText}`);
+      });
+  };
 
   return (
     <>
@@ -143,12 +173,23 @@ const ShoppingCart: React.FC = () => {
                       <button
                         type="button"
                         className="w-full rounded-md border border-transparent bg-indigo-600 px-6 py-3 text-base font-medium text-white shadow-xs hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
-                        disabled={!cart || cart?.orderProducts.length === 0}
-                        // onClick={() => toggleCheckout()}
+                        disabled={isCheckoutDisabled}
+                        onClick={() => handleCheckout()}
                       >
                         Checkout
                       </button>
                     </div>
+                    {!user && (
+                      <div className="mt-6 flex justify-center text-center text-sm text-gray-500">
+                        <a
+                          href="/login"
+                          className="font-bold text-indigo-600 hover:text-indigo-500"
+                        >
+                          Please, login to checkout
+                          <span aria-hidden="true"> &rarr;</span>
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
               </DialogPanel>
