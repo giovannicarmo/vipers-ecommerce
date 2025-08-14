@@ -71,7 +71,7 @@ export default function NavbarLayout() {
             >
               <ShoppingCartIcon
                 aria-hidden="true"
-                className="size-8  text-gray-300 hover:text-white"
+                className="size-8  text-gray-300 hover:text-white mr-5"
               />
             </button>
 
@@ -105,25 +105,24 @@ export default function NavbarLayout() {
                     </a>
                   </MenuItem>
                   <MenuItem>
-                    <a
-                      href="#"
+                    <span
                       onClick={() => userContext.logout()}
                       className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
                     >
                       Sign out
-                    </a>
+                    </span>
                   </MenuItem>
                 </MenuItems>
               </Menu>
             ) : (
               <Menu>
                 <MenuItem>
-                  <a
-                    href="/login"
-                    className="block px-4 py-2 text-sm text-gray-300 data-focus:bg-white/5 data-focus:outline-hidden"
+                  <button
+                    onClick={() => (window.location.href = "/login")}
+                    className="block w-full text-left px-4 py-2 text-sm text-gray-300 bg-transparent hover:bg-white/5 focus:outline-none border-1"
                   >
                     Login
-                  </a>
+                  </button>
                 </MenuItem>
               </Menu>
             )}

@@ -37,6 +37,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   const logout = () => {
     setUser(null);
     localStorage.removeItem("user");
+    alert("You have been logged out.");
   };
 
   return (

@@ -46,13 +46,22 @@ export default function LoginPage() {
           console.error("Error logging in:", error);
           setErrors({
             name: "",
-            email: error.message || "Login failed.",
+            email: error.response
+              ? `${error.response?.statusText}: ${error.response?.data}`
+              : error.message.toString(),
           });
         });
     }
   };
 
-  if (submitted) {
+  const redirectToHome = () => {
+    setTimeout(() => {
+      window.location.href = "/";
+    }, 1000);
+  };
+
+  if (submitted || userContext.user) {
+    redirectToHome();
     return (
       <div style={{ maxWidth: 400, margin: "2rem auto", textAlign: "center" }}>
         <h2>Welcome, {name}!</h2>
