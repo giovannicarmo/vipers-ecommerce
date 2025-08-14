@@ -15,6 +15,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [errors, setErrors] = useState<UserType>(userErrorsInitialState);
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const validate = () => {
     const newErrors: UserType = { ...userErrorsInitialState };
@@ -32,6 +33,7 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     console.log("Submitting form with values:", { name, email });
     e.preventDefault();
+    setLoading(true);
 
     const validationErrors = validate();
     setErrors(validationErrors);
@@ -50,7 +52,8 @@ export default function LoginPage() {
               ? `${error.response?.statusText}: ${error.response?.data}`
               : error.message.toString(),
           });
-        });
+        })
+        .finally(() => setLoading(false));
     }
   };
 
@@ -136,8 +139,9 @@ export default function LoginPage() {
               <button
                 type="submit"
                 className="flex w-full justify-center rounded-md bg-indigo-500 px-3 py-1.5 text-sm/6 font-semibold hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                disabled={loading}
               >
-                Sign in
+                {loading ? "Signing in..." : "Sign in"}
               </button>
             </div>
           </form>

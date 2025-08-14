@@ -1,6 +1,6 @@
 "use client";
 
-import React, { use, useMemo } from "react";
+import React, { use, useMemo, useState } from "react";
 import { useCartStore } from "@/store/cartStore";
 import {
   Dialog,
@@ -25,12 +25,16 @@ const ShoppingCart: React.FC = () => {
     useCartStore();
   const { user } = useUserStore();
 
+  const [loading, setLoading] = useState(false);
+
   const isCheckoutDisabled = useMemo(
     () => !user || !cart || cart?.orderProducts.length === 0,
     [user, cart]
   );
 
   const handleCheckout = async () => {
+    setLoading(true);
+
     if (isCheckoutDisabled) {
       return;
     }
@@ -46,7 +50,8 @@ const ShoppingCart: React.FC = () => {
       .catch((error: AxiosError) => {
         console.error("Error concluding order:", error);
         alert(`Error concluding order: ${error.response?.statusText}`);
-      });
+      })
+      .finally(() => setLoading(false));
   };
 
   return (
@@ -173,10 +178,10 @@ const ShoppingCart: React.FC = () => {
                       <button
                         type="button"
                         className="w-full rounded-md border border-transparent bg-indigo-600 px-6 py-3 text-base font-medium text-white shadow-xs hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
-                        disabled={isCheckoutDisabled}
+                        disabled={isCheckoutDisabled || loading}
                         onClick={() => handleCheckout()}
                       >
-                        Checkout
+                        {loading ? "Processing" : "Checkout"}
                       </button>
                     </div>
                     {!user && (
