@@ -26,6 +26,7 @@ public class OrderRepository : IOrderRepository
               .Include(o => o.OrderProducts)
               .ThenInclude(op => op.Product)
               .Where(o => o.CustomerId == customerId)
+              .OrderByDescending(o => o.Id)
               .ToListAsync();
 }
 
