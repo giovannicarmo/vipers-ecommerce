@@ -15,6 +15,17 @@ public class Startup
 
     public void ConfigureServices(IServiceCollection services)
     {
+        services.AddCors(options =>
+        {
+            options.AddPolicy("AllowLocalhost3000", policy =>
+            {
+                policy.WithOrigins("http://localhost:3000")
+                        .AllowAnyMethod()
+                        .AllowAnyHeader()
+                        .AllowCredentials(); // Required for cookies/session
+            });
+        });
+
         services.AddControllers();
         services.AddDbConfig(Configuration);
         services.AddDependencyInjectionConfig();
@@ -34,6 +45,8 @@ public class Startup
         {
             app.UseDeveloperExceptionPage();
         }
+
+        app.UseCors("AllowLocalhost3000");
 
         app.UseRouting();
 
