@@ -11,14 +11,14 @@ import { UserType } from "../types/UserType";
 
 type UserContextType = {
   user: UserType | null;
-  login: (name: string, email: string) => void;
+  login: (user: UserType) => void;
   logout: () => void;
 };
 
 const UserContext = createContext<UserContextType | null>(null);
 
 export const UserProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<UserType | null>(null);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -29,9 +29,9 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     }
   }, []);
 
-  const login = (name: string, email: string) => {
-    setUser({ name, email });
-    localStorage.setItem("user", JSON.stringify({ name, email }));
+  const login = (user: UserType) => {
+    setUser(user);
+    localStorage.setItem("user", JSON.stringify(user));
   };
 
   const logout = () => {
