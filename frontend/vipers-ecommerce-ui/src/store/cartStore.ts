@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { OrderType } from '../types/OrderType';
 import { ProductType } from '../types/ProductType';
+import { normalizeNumber } from '@/utils/numberUtils';
 
 const CART_STORAGE_KEY = 'cart-storage';
 
@@ -31,11 +32,11 @@ export const useCartStore = create<CartState>()(
                         } else {
                             state.cart.orderProducts.push({ product, quantity: 1 });
                         }
-                        state.cart.totalAmount += product.price;
+                        state.cart.totalAmount += normalizeNumber(product.price);
                     } else {
                         state.cart = { 
                             orderProducts: [{ product, quantity: 1 }], 
-                            totalAmount: product.price 
+                            totalAmount: normalizeNumber(product.price)
                         };
                     }
                     return { cart: state.cart };
@@ -45,7 +46,7 @@ export const useCartStore = create<CartState>()(
                     if (state.cart) {
                         const existingProduct = state.cart.orderProducts.find(op => op.product.id === productId);
                         if (existingProduct) {
-                            state.cart.totalAmount -= existingProduct.product.price * existingProduct.quantity;
+                            state.cart.totalAmount -= normalizeNumber(existingProduct.product.price) * existingProduct.quantity;
                             state.cart.orderProducts = state.cart.orderProducts.filter(op => op.product.id !== productId);
                         }
                     }

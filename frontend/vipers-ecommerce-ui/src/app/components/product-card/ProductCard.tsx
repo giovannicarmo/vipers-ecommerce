@@ -2,6 +2,7 @@ import React from "react";
 import { ProductType } from "../../../types/ProductType";
 import Image from "next/image";
 import AddCart from "../add-cart/AddCart";
+import { normalizeNumberToString } from "@/utils/numberUtils";
 
 interface ProductCardProps {
   product: ProductType;
@@ -17,7 +18,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => (
       className="aspect-square w-full rounded-lg bg-gray-200 object-cover group-hover:opacity-75 xl:aspect-7/8"
     />
     <h3 className="mt-4 text-sm">{product.title}</h3>
-    <p className="mt-1 text-lg font-medium">{product.price}</p>
+    <p className="mt-1 text-lg font-medium">
+      $ {normalizeNumberToString(product.price)}
+    </p>
     <AddCart product={product} />
   </div>
 );

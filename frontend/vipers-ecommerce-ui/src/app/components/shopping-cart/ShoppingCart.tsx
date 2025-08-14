@@ -14,6 +14,7 @@ import {
   TrashIcon,
 } from "@heroicons/react/24/solid";
 import Image from "next/image";
+import { normalizeNumberToString } from "@/utils/numberUtils";
 
 const ShoppingCart: React.FC = () => {
   const { toggleCart, isOpen, cart, removeFromCart } = useCartStore();
@@ -94,7 +95,11 @@ const ShoppingCart: React.FC = () => {
                                   <div>
                                     <div className="flex justify-between text-base font-medium text-gray-900">
                                       <h3>{op.product.title}</h3>
-                                      <p className="ml-4">{op.product.price}</p>
+                                      <p className="ml-4">
+                                        {normalizeNumberToString(
+                                          op.product.price
+                                        )}
+                                      </p>
                                     </div>
                                   </div>
                                   <div className="flex flex-1 items-end justify-between text-sm">
