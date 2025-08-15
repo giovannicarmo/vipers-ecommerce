@@ -1,20 +1,69 @@
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Hosting;
-using VipersECommerceApi;
+using Microsoft.EntityFrameworkCore;
+using VipersECommerceApi.Config;
+using VipersECommerceApi.Data;
+using VipersECommerceApi.Models;
+using VipersECommerceApi.Models.DTOs;
 
-namespace VipersBackend;
+var builder = WebApplication.CreateBuilder(args);
 
-public class Program
+// Services
+builder.Services.AddCors(options =>
 {
-    public static void Main(string[] args)
+    options.AddPolicy("AllowLocalhost3000", policy =>
     {
-        CreateHostBuilder(args).Build().Run();
-    }
+        policy.WithOrigins("http://localhost:3000")
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials();
+    });
+});
 
-    public static IHostBuilder CreateHostBuilder(string[] args) =>
-        Host.CreateDefaultBuilder(args)
-            .ConfigureWebHostDefaults(webBuilder =>
-            {
-                webBuilder.UseStartup<Startup>();
-            });
+builder.Services.AddControllers();
+builder.Services.AddDbConfig(builder.Configuration);
+builder.Services.AddDependencyInjectionConfig();
+
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.CreateMap<Customer, CustomerDto>();
+    cfg.CreateMap<CustomerDto, Customer>();
+    cfg.CreateMap<Order, OrderDto>();
+    cfg.CreateMap<OrderDto, Order>();
+    cfg.CreateMap<Product, ProductDto>();
+    cfg.CreateMap<ProductDto, Product>();
+    cfg.CreateMap<OrderProduct, OrderProductDto>();
+    cfg.CreateMap<OrderProductDto, OrderProduct>();
+});
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+    ApplyMigrations(app);
+}
+
+app.UseCors("AllowLocalhost3000");
+
+app.UseRouting();
+app.MapGet("/api", () => "API is running 🚀");
+app.MapControllers();
+
+app.Run();
+
+static void ApplyMigrations(WebApplication app)
+{
+    using var scope = app.Services.CreateScope();
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+
+    var pendingMigrations = dbContext.Database.GetPendingMigrations();
+    if (pendingMigrations.Any())
+    {
+        Console.WriteLine("Applying pending migrations...");
+        dbContext.Database.Migrate();
+        Console.WriteLine("Migrations applied successfully.");
+    }
+    else
+    {
+        Console.WriteLine("No pending migrations found.");
+    }
 }

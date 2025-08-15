@@ -40,20 +40,6 @@ cd backend
 docker compose up
 ```
 
-#### **Run Database Migrations (first time only)**
-
-```bash
-dotnet tool install --global dotnet-ef
-```
-
-```bash
-cd backend/VipersECommerceApi
-```
-
-```bash
-dotnet ef database update
-```
-
 #### **Run the API (in a new terminal)**
 
 ```bash
@@ -102,7 +88,7 @@ docker compose down
 
 ### 📌 Useful Info
 
-- Backend API: https://localhost:5014/api (check launchSettings.json for ports)
+- Backend API: https://localhost:8080/api (check launchSettings.json for ports)
 
 - Frontend UI: http://localhost:3000
 
