@@ -18,9 +18,11 @@ This repository contains the **full implementation** for Ília’s Fullstack Dev
 
 ### **📦 Requirements**
 
-- [🐳 Docker](https://www.docker.com/get-started){:target="\_blank"}
-- [.NET 9 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/9.0){:target="\_blank"}
-- [🟢 Node.js 22](https://nodejs.org/en){:target="\_blank"}
+###### **Obs.: by default, github does not open links in a new tab. So, click with the right mouse button on the links below to open them in a new tab.**
+
+- [🐳 Docker ↗](https://www.docker.com/get-started)
+- [.NET 9 SDK ↗](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)
+- [🟢 Node.js 22 ↗](https://nodejs.org/en)
 
 ---
 
