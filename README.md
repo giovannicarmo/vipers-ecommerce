@@ -40,20 +40,6 @@ cd backend
 docker compose up
 ```
 
-#### **Run Database Migrations (first time only)**
-
-```bash
-dotnet tool install --global dotnet-ef
-```
-
-```bash
-cd backend/VipersECommerceApi
-```
-
-```bash
-dotnet ef database update
-```
-
 #### **Run the API (in a new terminal)**
 
 ```bash
