@@ -18,6 +18,8 @@ This repository contains the **full implementation** for Ília’s Fullstack Dev
 
 ### **📦 Requirements**
 
+#### **You must have the following installed:**
+
 ###### **Obs.: by default, github does not open links in a new tab. So, click with the right mouse button on the links below to open them in a new tab.**
 
 - [🐳 Docker ↗](https://www.docker.com/get-started)
