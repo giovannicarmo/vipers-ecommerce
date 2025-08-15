@@ -5,6 +5,7 @@ import { UserType } from "../../types/UserType";
 import { customerLogin } from "@/services/VipersApiService";
 import { AxiosError } from "axios";
 import { useUserStore } from "@/store/userStore";
+import Image from "next/image";
 
 export default function LoginPage() {
   const userErrorsInitialState: UserType = { name: "", email: "" };
@@ -77,10 +78,12 @@ export default function LoginPage() {
     <>
       <div className="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
         <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-          <img
-            alt="Vipers E-Commerce"
-            src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
-            className="mx-auto h-10 w-auto"
+          <Image
+            src="/images/vipers-logo.png"
+            alt="vipers-logo"
+            width={100}
+            height={100}
+            className="mx-auto h-25 w-auto"
           />
           <h2 className="mt-10 text-center text-2xl/9 font-bold tracking-tight">
             Sign in to your account
