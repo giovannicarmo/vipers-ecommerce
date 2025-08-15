@@ -39,9 +39,9 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
-    ApplyMigrations(app);
 }
 
+ApplyMigrations(app);
 app.UseCors("AllowLocalhost3000");
 
 app.UseRouting();

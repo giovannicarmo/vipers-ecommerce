@@ -6,15 +6,45 @@ This repository contains the **full implementation** for Ília’s Fullstack Dev
 
 ## 🛠 Tech Stack
 
-| Layer           | Technology                     |
-| --------------- | ------------------------------ |
-| **Database**    | 🐘 PostgreSQL LTS (via Docker) |
-| **Backend API** | ⚙️ ASP.NET Core (.NET 9)       |
-| **Frontend UI** | ⚡ Next.js 15 with React 19    |
+| Layer           | Technology                                                            |
+| --------------- | --------------------------------------------------------------------- |
+| **Database**    | 🐘 PostgreSQL LTS (via Docker)                                        |
+| **Backend API** | ⚙️ ASP.NET Core (.NET 9)                                              |
+| **Frontend**    | ⚡ Next.js 15 with React 19                                           |
+| **UI**          | 🎨 Tailwind Plus (UI blocks) (https://tailwindcss.com/plus/ui-blocks) |
+| **Container**   | 🐳 Docker (via Docker Compose)                                        |
 
 ---
 
-## 🚀 Getting Started (Local Mode)
+## 🚀 Getting Started - Container mode
+
+### **📦 Requirements**
+
+#### **You must have the following installed:**
+
+- [🐳 Docker (and docker-compose) ↗](https://www.docker.com/get-started)
+
+#### ** 1️⃣ Run the containers**
+
+#### **From the root folder:**
+
+```bash
+docker compose up --build
+```
+
+###### or
+
+```bash
+docker compose up
+```
+
+### 2️⃣ Stopping the Container (when you finish to use the application)
+
+```bash
+docker compose down
+```
+
+## 🚀 Getting Started - Local Mode (For developers, enthusiasts and curious people)
 
 ### **📦 Requirements**
 
@@ -22,7 +52,7 @@ This repository contains the **full implementation** for Ília’s Fullstack Dev
 
 ###### **Obs.: by default, github does not open links in a new tab. So, click with the right mouse button on the links below to open them in a new tab.**
 
-- [🐳 Docker ↗](https://www.docker.com/get-started)
+- [🐳 Docker (and docker-compose) ↗](https://www.docker.com/get-started)
 - [.NET 9 SDK ↗](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)
 - [🟢 Node.js 22 ↗](https://nodejs.org/en)
 

@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: vipers_postgres
+    environment:
+      POSTGRES_USER: vipers
+      POSTGRES_PASSWORD: vipers123
+      POSTGRES_DB: vipersdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend/VipersECommerceApi
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=vipersdb;Username=vipers;Password=vipers123"
+
+  frontend:
+    build:
+      context: ./frontend/vipers-ecommerce-ui
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
