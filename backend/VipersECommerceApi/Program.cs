@@ -18,16 +18,7 @@ builder.Services.AddCors(options =>
     });
 });
 
-var isRunningInContainer = Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") == "true";
-
-if (isRunningInContainer)
-{
- builder.Configuration.AddJsonFile("appsettings.docker.json", optional: true);
-}
-
-
 builder.Services.AddControllers();
-
 builder.Services.AddDbConfig(builder.Configuration);
 builder.Services.AddDependencyInjectionConfig();
 
