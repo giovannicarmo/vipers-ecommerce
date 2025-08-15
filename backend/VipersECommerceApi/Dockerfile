@@ -2,6 +2,9 @@
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /app
 
+# Grant that application will be running in container environment
+ENV DOTNET_RUNNING_IN_CONTAINER=true
+
 # Copy all application files and restore dependencies
 COPY . .
 RUN dotnet restore
