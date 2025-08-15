@@ -57,7 +57,7 @@ public class Startup
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapControllers();
-            endpoints.MapGet("/", () => "API is running 🚀");
+            endpoints.MapGet("/api", () => "API is running 🚀");
         });
     }
 }

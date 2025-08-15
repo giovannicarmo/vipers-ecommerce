@@ -1,5 +1,105 @@
-# vipers-ecommerce
+# 🛍️ Ília Fullstack Code Challenge – Vipers E-Commerce
 
-Repository containing Ília's fullstack code challenge
+This repository contains the **full implementation** for Ília’s Fullstack Developer Challenge — including a modern API, a clean React-based UI, and a fully containerized PostgreSQL database.
 
+---
+
+## 🛠 Tech Stack
+
+| Layer           | Technology                     |
+| --------------- | ------------------------------ |
+| **Database**    | 🐘 PostgreSQL LTS (via Docker) |
+| **Backend API** | ⚙️ ASP.NET Core (.NET 9)       |
+| **Frontend UI** | ⚡ Next.js 15 with React 19    |
+
+---
+
+## 🚀 Getting Started (Local Mode)
+
+### **📦 Requirements**
+
+- [🐳 Docker](https://www.docker.com/get-started)
+- [.NET 9 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)
+- [🟢 Node.js 22](https://nodejs.org/en)
+
+---
+
+### **1️⃣ Backend Setup**
+
+#### **Start the Database**
+
+```bash
+cd backend
+```
+
+```bash
+docker compose up
+```
+
+#### **Run Database Migrations (first time only)**
+
+```bash
 dotnet tool install --global dotnet-ef
+```
+
+```bash
+cd backend/VipersECommerceApi
+```
+
+```bash
+dotnet ef database update
+```
+
+#### **Run the API (in a new terminal)**
+
+```bash
+cd backend/VipersECommerceApi
+```
+
+```bash
+dotnet watch run
+```
+
+### **2️⃣ Frontend Setup**
+
+```bash
+cd frontend/vipers-ecommerce-ui
+```
+
+```bash
+npm install
+```
+
+# or
+
+```bash
+pnpm install
+```
+
+#### **Run Development Server**
+
+```bash
+npm run dev --watch
+```
+
+### 3️⃣ Running Backend Unit Tests
+
+#### **From the root folder:**
+
+```bash
+dotnet test backend/tests/VipersECommerceApi.UnitTests/VipersECommerceApi.UnitTests.csproj
+```
+
+### 4️⃣ Stopping the Database (when you finish to use it)
+
+```bash
+docker compose down
+```
+
+### 📌 Useful Info
+
+- Backend API: https://localhost:5014/api (check launchSettings.json for ports)
+
+- Frontend UI: http://localhost:3000
+
+- Make sure Docker is running before starting the backend.
