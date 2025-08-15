@@ -102,7 +102,7 @@ docker compose down
 
 ### 📌 Useful Info
 
-- Backend API: https://localhost:5014/api (check launchSettings.json for ports)
+- Backend API: https://localhost:8080/api (check launchSettings.json for ports)
 
 - Frontend UI: http://localhost:3000
 
