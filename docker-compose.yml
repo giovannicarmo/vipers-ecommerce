@@ -17,9 +17,11 @@ services:
       context: ./backend/VipersECommerceApi
       dockerfile: Dockerfile
     ports:
-      - "8080:8080" # Assuming your backend listens on port 80 inside the container
+      - "8080:8080"
     depends_on:
       - db
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=vipersdb;Username=vipers;Password=vipers123"
 
   frontend:
     build:
