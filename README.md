@@ -70,7 +70,7 @@ cd frontend/vipers-ecommerce-ui
 npm install
 ```
 
-# or
+###### or
 
 ```bash
 pnpm install
