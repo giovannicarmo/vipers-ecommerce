@@ -1,0 +1,34 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:latest
+    container_name: vipers_postgres
+    environment:
+      POSTGRES_USER: vipers
+      POSTGRES_PASSWORD: vipers123
+      POSTGRES_DB: vipersdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend/VipersECommerceApi
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80" # Assuming your backend listens on port 80 inside the container
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend/vipers-ecommerce-ui
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
