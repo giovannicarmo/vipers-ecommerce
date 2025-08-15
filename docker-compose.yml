@@ -17,7 +17,7 @@ services:
       context: ./backend/VipersECommerceApi
       dockerfile: Dockerfile
     ports:
-      - "8080:80" # Assuming your backend listens on port 80 inside the container
+      - "8080:8080" # Assuming your backend listens on port 80 inside the container
     depends_on:
       - db
 
