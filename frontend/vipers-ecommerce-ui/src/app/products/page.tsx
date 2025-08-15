@@ -4,14 +4,12 @@ import React, { useEffect, useState } from "react";
 import { ProductType } from "../../types/ProductType";
 import ProductCard from "../components/product-card/ProductCard";
 
-const PRODUCTS_API = "https://fakestoreapi.com/products";
-
 export default function ProductsPage() {
   const [products, setProducts] = useState<ProductType[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(PRODUCTS_API)
+    fetch(process.env.NEXT_PUBLIC_FAKESTORE_API_URL!)
       .then((res) => res.json())
       .then((data) => {
         setProducts(data);

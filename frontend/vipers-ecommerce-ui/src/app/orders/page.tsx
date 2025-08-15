@@ -1,12 +1,10 @@
-// frontend/vipers-ecommerce-ui/src/app/orders/summary.tsx
-
 "use client";
 
 import React, { useState, useEffect } from "react";
 import { OrderType } from "@/types/OrderType";
 import { useUserStore } from "@/store/userStore";
 import { getCustomerOrdersById } from "@/services/VipersApiService";
-import { Axios, AxiosError } from "axios";
+import { AxiosError } from "axios";
 import { normalizeNumberToString } from "@/utils/numberUtils";
 import { formatDateReadable } from "@/utils/dateUtils";
 
@@ -21,7 +19,7 @@ const OrderSummary = () => {
     if (!user) return;
 
     setLoading(true);
-    getCustomerOrdersById(user!.id)
+    getCustomerOrdersById(user!.id as number)
       .then((orders) => setOrders(orders))
       .catch((error: AxiosError) => {
         console.error(error);
@@ -91,7 +89,8 @@ const OrderSummary = () => {
                   {order.id}
                 </td>
                 <td className="px-4 py-2 border border-gray-300 text-sm text-gray-500">
-                  {formatDateReadable(order!.createdAt)}
+                  {order.createdAt &&
+                    formatDateReadable(order.createdAt.toString())}
                 </td>
                 <td className="px-4 py-2 border border-gray-300 text-sm text-gray-500">
                   <ul className="space-y-3">

@@ -3,8 +3,7 @@ import { UserType } from "../types/UserType";
 import { OrderType } from "@/types/OrderType";
 
 const api = axios.create({
-  //FIXME: Configure .env
-  baseURL: process.env.VIPERS_API_BASE_URL || "http://localhost:5014/api",
+  baseURL: process.env.NEXT_PUBLIC_VIPERS_API_BASE_URL,
   withCredentials: true,
 });
 
