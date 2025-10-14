@@ -189,6 +189,7 @@ const ShoppingCart: React.FC = () => {
                         <a
                           href="/login"
                           className="font-bold text-indigo-600 hover:text-indigo-500"
+                          onClick={() => toggleCart()}
                         >
                           Please, login to checkout
                           <span aria-hidden="true"> &rarr;</span>
