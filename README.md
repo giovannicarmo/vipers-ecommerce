@@ -1,6 +1,6 @@
-# 🛍️ Ília Fullstack Code Challenge – Vipers E-Commerce
+# 🛍️ Vipers E-Commerce
 
-This repository contains the **full implementation** for Ília’s Fullstack Developer Challenge — including a modern API, a clean React-based UI, and a fully containerized PostgreSQL database.
+This repository contains the **full implementation** a Fullstack Developer Challenge — including a modern API, a clean React-based UI, and a fully containerized PostgreSQL database.
 
 ---
 
