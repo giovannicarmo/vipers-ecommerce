@@ -1,6 +1,8 @@
 # 🛍️ Vipers E-Commerce
 
-This repository contains the **full implementation** a Fullstack Developer Challenge — including a modern API, a clean React-based UI, and a fully containerized PostgreSQL database.
+This repository contains the **full implementation** of a Fullstack E-Commerce application — including a modern API with **Java 25 + Spring Boot**, a clean React-based UI, and a fully containerized PostgreSQL database.
+
+> **🆕 New Backend Implementation:** This project now features a **Java 25 + Spring Boot** backend built with **Clean Architecture** principles, leveraging modern Java features like Records, Sealed Classes, Virtual Threads, and Pattern Matching.
 
 ---
 
@@ -9,117 +11,166 @@ This repository contains the **full implementation** a Fullstack Developer Chall
 | Layer           | Technology                                                            |
 | --------------- | --------------------------------------------------------------------- |
 | **Database**    | 🐘 PostgreSQL LTS (via Docker)                                        |
-| **Backend API** | ⚙️ ASP.NET Core (.NET 9)                                              |
+| **Backend API** | ☕ Java 25 + Spring Boot 3.4.x (Clean Architecture)                  |
 | **Frontend**    | ⚡ Next.js 15 with React 19                                           |
 | **UI**          | 🎨 Tailwind Plus (UI blocks) (https://tailwindcss.com/plus/ui-blocks) |
 | **Container**   | 🐳 Docker (via Docker Compose)                                        |
 
----
-
-## 🚀 Getting Started - Container mode
-
-### **📦 Requirements**
-
-#### **You must have the following installed:**
-
-- [🐳 Docker (and docker-compose) ↗](https://www.docker.com/get-started)
-
-#### ** 1️⃣ Run the containers**
-
-#### **From the root folder:**
-
-```bash
-docker compose up --build
-```
-
-###### or
-
-```bash
-docker compose up
-```
-
-### 2️⃣ Stopping the Container (when you finish to use the application)
-
-```bash
-docker compose down
-```
-
-## 🚀 Getting Started - Local Mode (For developers, enthusiasts and curious people)
-
-### **📦 Requirements**
-
-#### **You must have the following installed:**
-
-###### **Obs.: by default, github does not open links in a new tab. So, click with the right mouse button on the links below to open them in a new tab.**
-
-- [🐳 Docker (and docker-compose) ↗](https://www.docker.com/get-started)
-- [.NET 9 SDK ↗](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)
-- [🟢 Node.js 22 ↗](https://nodejs.org/en)
+### Modern Java 25 Features Used
+- 📦 **Records** - Immutable data carriers
+- 🔒 **Sealed Classes** - Controlled inheritance
+- 🎯 **Pattern Matching** - Enhanced switch expressions
+- 📝 **Text Blocks** - Readable multi-line strings
+- 🚀 **Virtual Threads** - Lightweight concurrency
 
 ---
 
-### **1️⃣ Backend Setup**
+## 🚀 Quick Start (Recommended)
 
-#### **Start the Database**
+### **📦 Requirements**
 
-```bash
-cd backend
+- [🐳 Docker Desktop](https://www.docker.com/get-started) - Required for containerized deployment
+
+### **1️⃣ Start Everything with One Command**
+
+#### **Windows (PowerShell):**
+```powershell
+.\start-all.ps1
 ```
 
+#### **macOS/Linux:**
 ```bash
-docker compose up
+chmod +x start-all.sh
+./start-all.sh
 ```
 
-#### **Run the API (in a new terminal)**
-
+#### **Or manually:**
 ```bash
-cd backend/VipersECommerceApi
+docker-compose up --build
 ```
 
+This will start:
+- 🐘 **PostgreSQL** database on port 5432
+- ☕ **Java Backend** API on port 8080
+- ⚡ **Frontend** UI on port 3000
+
+### **2️⃣ Access the Application**
+
+- **Frontend:** http://localhost:3000
+- **Backend API:** http://localhost:8080/api
+- **Swagger UI:** http://localhost:8080/swagger-ui.html
+
+### **3️⃣ Stopping the Application**
+
 ```bash
-dotnet watch run
+docker-compose down
 ```
 
-### **2️⃣ Frontend Setup**
+---
+
+## 📚 Documentation
+
+- **[Integration Guide](INTEGRATION_GUIDE.md)** - Complete integration documentation
+- **[Backend README](backend-java/README.md)** - Java backend documentation
+- **[Getting Started Guide](backend-java/GETTING_STARTED.md)** - Detailed setup instructions
+- **[Implementation Status](backend-java/IMPLEMENTATION_STATUS.md)** - Development progress
+
+## 💻 Local Development Mode
+
+For developers who want to run services individually for development.
+
+### **📦 Requirements**
+
+- [☕ JDK 25](https://jdk.java.net/25/) - Java Development Kit
+- [📦 Maven 3.9+](https://maven.apache.org/download.cgi) - Build tool
+- [🟢 Node.js 22](https://nodejs.org/en) - Frontend runtime
+- [🐳 Docker](https://www.docker.com/get-started) - For PostgreSQL
+
+### **1️⃣ Start PostgreSQL**
+
+```bash
+docker run -d \
+  --name vipers_postgres \
+  -e POSTGRES_USER=vipers \
+  -e POSTGRES_PASSWORD=vipers123 \
+  -e POSTGRES_DB=vipersdb \
+  -p 5432:5432 \
+  postgres:latest
+```
+
+### **2️⃣ Start Java Backend**
+
+```bash
+cd backend-java
+mvn spring-boot:run
+```
+
+**Backend will be available at:** http://localhost:8080
+
+### **3️⃣ Start Frontend**
 
 ```bash
 cd frontend/vipers-ecommerce-ui
-```
-
-```bash
 npm install
+npm run dev
 ```
 
-###### or
+**Frontend will be available at:** http://localhost:3000
 
+### **4️⃣ Build & Test**
+
+#### **Build Backend:**
 ```bash
-pnpm install
+cd backend-java
+mvn clean install
 ```
 
-#### **Run Development Server**
-
+#### **Run Backend Tests:**
 ```bash
-npm run dev --watch
+mvn test
 ```
 
-### 3️⃣ Running Backend Unit Tests
-
-#### **From the root folder:**
-
+#### **Build Frontend:**
 ```bash
-dotnet test backend/tests/VipersECommerceApi.UnitTests/VipersECommerceApi.UnitTests.csproj
+cd frontend/vipers-ecommerce-ui
+npm run build
 ```
 
-### 4️⃣ Stopping the Database (when you finish to use it)
+---
 
-```bash
-docker compose down
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────────────────────────┐
+│              Frontend (Next.js/React)               │
+│                   Port 3000                         │
+└───────────────────┬─────────────────────────────────┘
+                    │ REST API (JSON)
+┌───────────────────▼─────────────────────────────────┐
+│         Java 25 + Spring Boot Backend               │
+│              Clean Architecture                     │
+│  Presentation → Application → Domain → Infra        │
+│                   Port 8080                         │
+└───────────────────┬─────────────────────────────────┘
+                    │ JDBC
+┌───────────────────▼─────────────────────────────────┐
+│              PostgreSQL Database                    │
+│                   Port 5432                         │
+└─────────────────────────────────────────────────────┘
 ```
 
-### 📌 Useful Info
+---
 
-- Backend API: https://localhost:8080/api (check launchSettings.json for ports)
+## 📌 API Endpoints
 
-- Frontend UI: http://localhost:3000
+### Customer Management
+- `POST /api/customer` - Create customer
+- `GET /api/customer/{id}` - Get customer by ID
+- `GET /api/customer` - List all customers
+- `POST /api/customer/login` - Login or register
 
-- Make sure Docker is running before starting the backend.
+### Order Management
+- `POST /api/order` - Create order
+- `GET /api/order/customer/{id}` - Get customer orders
+
+📖 **Full API Documentation:** http://localhost:8080/swagger-ui.html

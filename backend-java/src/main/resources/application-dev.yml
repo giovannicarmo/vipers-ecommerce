@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/vipersdb
+    username: vipers
+    password: vipers123
+  
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+
+logging:
+  level:
+    com.vipers.ecommerce: DEBUG
+    org.springframework.web: DEBUG

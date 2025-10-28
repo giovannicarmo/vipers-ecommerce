@@ -18,7 +18,7 @@ export async function customerLogin(user: UserType): Promise<UserType> {
 
 export async function concludeOrder(order: OrderType): Promise<OrderType> {
   try {
-    const response = await api.post("/order/conclude", order);
+    const response = await api.post("/order", order);
     return response.data;
   } catch (error) {
     throw error;
