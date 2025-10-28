@@ -26,7 +26,7 @@ This document outlines the comprehensive plan to rewrite the Vipers E-Commerce b
 The new Kotlin backend will follow this structure:
 
 ```
-backend-kotlin/
+backend/
 ├── src/
 │   ├── main/
 │   │   ├── kotlin/
@@ -151,7 +151,7 @@ backend-kotlin/
 **Branch:** `feat/rewriting-in-kotlin`
 
 #### 1.1 Create New Kotlin Project Structure
-- [ ] Create `backend-kotlin` directory at root level
+- [ ] Create `backend` directory at root level
 - [ ] Initialize Gradle project with Kotlin DSL
 - [ ] Set up `build.gradle.kts` with all dependencies
 - [ ] Configure `settings.gradle.kts`
@@ -196,49 +196,49 @@ data class Customer(
 ```
 
 **Tasks:**
-- [ ] Create `Customer.kt` with validation logic (non-nullable ID)
-- [ ] Create `Order.kt` with total calculation logic
-- [ ] Create `Product.kt`
-- [ ] Create extension functions for validation (`StringExtensions.kt`)
+- [x] Create `Customer.kt` with validation logic (non-nullable ID)
+- [x] Create `Order.kt` with total calculation logic
+- [x] Create `Product.kt`
+- [x] Create extension functions for validation (`StringExtensions.kt`)
 
 **Note:** No separate `OrderProduct` domain model needed - the many-to-many relationship will be handled at the entity level using JPA annotations (`@ManyToMany`).
 
 #### 2.2 Domain Exceptions
-- [ ] Create `BusinessException.kt`
-- [ ] Create `ValidationException.kt`
+- [x] Create `BusinessException.kt`
+- [x] Create `ValidationException.kt`
 
 #### 2.3 Repository Interfaces (Ports)
-- [ ] Define `CustomerRepository` interface
-- [ ] Define `OrderRepository` interface
-- [ ] Define `ProductRepository` interface
+- [x] Define `CustomerRepository` interface
+- [x] Define `OrderRepository` interface
+- [x] Define `ProductRepository` interface
 
 ---
 
 ### Phase 3: Application Layer (Use Cases)
 
 #### 3.1 DTOs
-- [ ] Create `CustomerDto.kt`
-- [ ] Create `OrderDto.kt`
-- [ ] Create `ProductDto.kt`
-- [ ] Create `OrderProductDto.kt`
+- [x] Create `CustomerDto.kt`
+- [x] Create `OrderDto.kt`
+- [x] Create `ProductDto.kt`
+- [x] Create `OrderProductDto.kt`
 
 #### 3.2 Use Cases
 Translate existing C# services to Kotlin use cases:
 
 **Customer Use Cases:**
-- [ ] `CreateCustomerUseCase` (from `CustomerService.CreateAsync`)
-- [ ] `GetCustomerUseCase` (from `CustomerService.GetByIdAsync`)
-- [ ] `GetAllCustomersUseCase` (from `CustomerService.GetAllAsync`)
+- [x] `CreateCustomerUseCase` (from `CustomerService.CreateAsync`)
+- [x] `GetCustomerUseCase` (from `CustomerService.GetByIdAsync`)
+- [x] `GetAllCustomersUseCase` (from `CustomerService.GetAllAsync`)
 
 **Order Use Cases:**
-- [ ] `ConcludeOrderUseCase` (from `OrderService.ConcludeAsync`)
-- [ ] `GetOrdersByCustomerUseCase` (from `OrderService.GetByCustomerIdAsync`)
+- [x] `ConcludeOrderUseCase` (from `OrderService.ConcludeAsync`)
+- [x] `GetOrdersByCustomerUseCase` (from `OrderService.GetByCustomerIdAsync`)
 
 **Product Use Cases:**
-- [ ] `CreateProductUseCase` (from `ProductService.CreateAsync`)
-- [ ] `GetProductUseCase` (from `ProductService.GetByIdAsync`)
-- [ ] `GetAllProductsUseCase` (from `ProductService.GetAllAsync`)
-- [ ] `GetAllAndCreateNewProductsUseCase` (from `ProductService.GetAllAndCreateNewOnes`)
+- [x] `CreateProductUseCase` (from `ProductService.CreateAsync`)
+- [x] `GetProductUseCase` (from `ProductService.GetByIdAsync`)
+- [x] `GetAllProductsUseCase` (from `ProductService.GetAllAsync`)
+- [x] `GetAllAndCreateNewProductsUseCase` (from `ProductService.GetAllAndCreateNewOnes`)
 
 ---
 
@@ -269,33 +269,33 @@ data class CustomerEntity(
 ```
 
 **Tasks:**
-- [ ] Create `CustomerEntity.kt`
-- [ ] Create `OrderEntity.kt` with `@ManyToMany` relationship to `ProductEntity`
-- [ ] Create `ProductEntity.kt`
+- [x] Create `CustomerEntity.kt`
+- [x] Create `OrderEntity.kt` with `order_products` join mapping (uses `OrderProductEntity` to store quantity)
+- [x] Create `ProductEntity.kt`
 
-**Note:** Use `@ManyToMany` and `@JoinTable` annotations to handle the Order-Product relationship. Spring Data JPA will automatically create the join table.
+**Note:** Spring Data JPA requires a dedicated join entity to persist quantities on the order-product relationship; `OrderProductEntity` fulfills this persistence concern without introducing a domain model.
 
 #### 4.2 Spring Data JPA Repositories
-- [ ] Create `JpaCustomerRepository` interface
-- [ ] Create `JpaOrderRepository` interface
-- [ ] Create `JpaProductRepository` interface
+- [x] Create `JpaCustomerRepository` interface
+- [x] Create `JpaOrderRepository` interface
+- [x] Create `JpaProductRepository` interface
 
 #### 4.3 Repository Adapters
 Implement domain repository interfaces using JPA repositories:
 
-- [ ] Create `CustomerRepositoryAdapter`
-- [ ] Create `OrderRepositoryAdapter`
-- [ ] Create `ProductRepositoryAdapter`
+- [x] Create `CustomerRepositoryAdapter`
+- [x] Create `OrderRepositoryAdapter`
+- [x] Create `ProductRepositoryAdapter`
 
 #### 4.4 Mappers
 Create bidirectional mappers between entities and domain models:
 
-- [ ] Create `CustomerMapper` (Entity ↔ Domain)
-- [ ] Create `OrderMapper` (Entity ↔ Domain)
-- [ ] Create `ProductMapper` (Entity ↔ Domain)
+- [x] Create `CustomerMapper` (Entity ↔ Domain)
+- [x] Create `OrderMapper` (Entity ↔ Domain)
+- [x] Create `ProductMapper` (Entity ↔ Domain)
 
 #### 4.5 Configuration
-- [ ] Create `DatabaseConfig.kt` for JPA configuration
+- [x] Create `DatabaseConfig.kt` for JPA configuration
 - [ ] Create `CorsConfig.kt` for CORS settings
 - [ ] Create `SwaggerConfig.kt` for API documentation
 
@@ -329,21 +329,21 @@ class CustomerController(
 ```
 
 **Tasks:**
-- [ ] Create `CustomerController` with all endpoints
-- [ ] Create `OrderController` with all endpoints
-- [ ] Create `ProductController` (if needed)
-- [ ] Add Swagger annotations to all endpoints
+- [x] Create `CustomerController` with all endpoints
+- [x] Create `OrderController` with all endpoints
+- [x] Create `ProductController` (if needed)
+- [x] Add Swagger annotations to all endpoints
 
 #### 5.2 DTO Mappers
-- [ ] Create `CustomerDtoMapper` (DTO ↔ Domain)
-- [ ] Create `OrderDtoMapper` (DTO ↔ Domain)
-- [ ] Create `ProductDtoMapper` (DTO ↔ Domain)
+- [x] Create `CustomerDtoMapper` (DTO ↔ Domain)
+- [x] Create `OrderDtoMapper` (DTO ↔ Domain)
+- [x] Create `ProductDtoMapper` (DTO ↔ Domain)
 
 #### 5.3 Exception Handling
-- [ ] Create `GlobalExceptionHandler` with `@RestControllerAdvice`
-- [ ] Map `ValidationException` → 422 Unprocessable Entity
-- [ ] Map `BusinessException` → 401 Unauthorized (as per original)
-- [ ] Map generic exceptions → 500 Internal Server Error
+- [x] Create `GlobalExceptionHandler` with `@RestControllerAdvice`
+- [x] Map `ValidationException` → 422 Unprocessable Entity
+- [x] Map `BusinessException` → 401 Unauthorized (as per original)
+- [x] Map generic exceptions → 500 Internal Server Error
 
 ---
 
@@ -378,7 +378,7 @@ class CustomerController(
 ### Phase 7: Docker & Deployment
 
 #### 7.1 Update Dockerfile
-Create new `backend-kotlin/Dockerfile`:
+Create new `backend/Dockerfile`:
 
 ```dockerfile
 # Build stage
@@ -397,9 +397,9 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 ```
 
 **Tasks:**
-- [ ] Create optimized multi-stage Dockerfile
-- [ ] Use Amazon Corretto JDK 25 for Kotlin 2.1.0
-- [ ] Optimize layer caching
+- [x] Create optimized multi-stage Dockerfile
+- [x] Use Amazon Corretto JDK 25 for Kotlin 2.1.0
+- [x] Optimize layer caching
 
 #### 7.2 Update docker-compose.yml
 Update root `docker-compose.yml`:
@@ -420,7 +420,7 @@ services:
 
   backend:
     build:
-      context: ./backend-kotlin
+      context: ./backend
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
@@ -446,8 +446,8 @@ volumes:
 ```
 
 **Tasks:**
-- [ ] Update `backend` service to point to `backend-kotlin`
-- [ ] Configure Spring profiles for Docker
+- [x] Update `backend` service to point to `backend`
+- [x] Configure Spring profiles for Docker
 - [ ] Ensure database migrations run automatically
 
 ---
@@ -455,14 +455,14 @@ volumes:
 ### Phase 8: Documentation
 
 #### 8.1 API Documentation
-- [ ] Configure SpringDoc OpenAPI
-- [ ] Add Swagger UI at `/swagger-ui.html`
-- [ ] Add OpenAPI JSON at `/v3/api-docs`
+- [x] Configure SpringDoc OpenAPI
+- [x] Add Swagger UI at `/swagger-ui.html`
+- [x] Add OpenAPI JSON at `/v3/api-docs`
 - [ ] Document all endpoints with `@Operation`, `@Parameter`, etc.
 
 #### 8.2 README Updates
 - [ ] Update root `README.md` with Kotlin instructions
-- [ ] Create `backend-kotlin/README.md` with:
+- [ ] Create `backend/README.md` with:
   - Build instructions (`./gradlew build`)
   - Run instructions (`./gradlew bootRun`)
   - Test instructions (`./gradlew test`)

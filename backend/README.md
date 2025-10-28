@@ -1,110 +1,51 @@
-# Vipers E-Commerce Backend - Clean Architecture
+# Vipers E-Commerce Kotlin Backend
 
-## 🏗️ Architecture Overview
+This module contains the Kotlin + Spring Boot rewrite of the Vipers E-Commerce API, implemented following Clean Architecture principles.
 
-This project follows **Clean Architecture** principles with clear separation of concerns:
+## Requirements
 
-```
-├── src/
-│   ├── VipersEcommerce.Domain/          # Enterprise Business Rules
-│   ├── VipersEcommerce.Application/     # Application Business Rules (Use Cases)
-│   ├── VipersEcommerce.Infrastructure/  # External Interfaces (Database, etc.)
-│   └── VipersEcommerce.Api/             # Presentation Layer (Controllers)
-└── tests/
-```
+- JDK 21+
+- Gradle (wrapper included)
+- PostgreSQL (local) or Docker
 
-## 🚀 Getting Started
+## Local Development
 
-### Prerequisites
-- .NET 9 SDK
-- PostgreSQL (via Docker)
-- Docker & Docker Compose
+### 1. Configure Database
 
-### Running the Application
+By default the application expects PostgreSQL running on `localhost:5432` with database `vipersdb`, user `vipers`, password `vipers123` (see `src/main/resources/application-dev.yml`).
 
-1. **Start the database:**
-```bash
-docker-compose up -d
-```
-
-2. **Create initial migration (first time only):**
-```bash
-cd src/VipersEcommerce.Infrastructure
-dotnet ef migrations add InitialCreate --startup-project ../VipersEcommerce.Api --context ApplicationDbContext
-```
-
-3. **Run the API:**
-```bash
-cd src/VipersEcommerce.Api
-dotnet run
-```
-
-The API will be available at:
-- HTTP: `http://localhost:5000`
-- Swagger UI: `http://localhost:5000/swagger`
-
-### Building with Docker
+### 2. Run the Application
 
 ```bash
-docker build -t vipers-ecommerce-api -f src/VipersEcommerce.Api/Dockerfile .
+./gradlew bootRun
 ```
 
-## 📚 Key Patterns
+Swagger UI is available at <http://localhost:8080/swagger-ui>.
 
-### CQRS with MediatR
-Commands and Queries are separated for better scalability and maintainability.
+### 3. Run Tests
 
-**Example Command:**
-```csharp
-var command = new LoginOrRegisterCustomerCommand("John Doe", "john@example.com");
-var result = await Mediator.Send(command);
-```
-
-### Result Pattern
-All use cases return a `Result<T>` for consistent error handling:
-```csharp
-if (result.IsSuccess)
-    return Ok(result.Value);
-else
-    return HandleError(result.ErrorType, result.Error);
-```
-
-### Domain-Driven Design
-- **Domain Entities**: Pure business logic, no infrastructure concerns
-- **Persistence Entities**: EF Core-specific entities for database mapping
-- **Mappers**: Convert between domain and persistence models
-
-## 🧪 Testing
-
-Run all tests:
 ```bash
-dotnet test
+./gradlew test
 ```
 
-## 📖 API Endpoints
+Domain/application tests use MockK, repository tests spin up PostgreSQL via Testcontainers, and controller tests use Spring's `@WebMvcTest`.
 
-### Customer
-- `POST /api/customer/login` - Login or register a customer
+## Database Migrations
 
-### Order
-- `POST /api/order/conclude` - Create a new order
-- `GET /api/order/customer/{customerId}` - Get all orders for a customer
+Flyway manages schema migrations. New migrations should be added under `src/main/resources/db/migration` with the naming pattern `V__description.sql`.
 
-## 🔧 Configuration
+To apply migrations locally:
 
-Update `appsettings.json` to configure:
-- Database connection string
-- Logging levels
-- CORS policies
+```bash
+./gradlew flywayMigrate
+```
 
-## 📝 Migration from Old Architecture
+## Docker
 
-The previous layered architecture has been refactored to Clean Architecture:
-- **Old**: `VipersECommerceApi/` (monolithic structure)
-- **New**: `src/` with separate projects for each layer
+A multi-stage `Dockerfile` is provided. You can build and run the service alongside PostgreSQL via the root `docker-compose.yml`:
 
-All business logic has been preserved, with improved:
-- Testability
-- Maintainability
-- Separation of concerns
-- Error handling
+```bash
+docker compose up --build backend
+```
+
+The backend service runs with the `docker` Spring profile and automatically executes Flyway migrations at startup.

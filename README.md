@@ -9,7 +9,7 @@ This repository contains the **full implementation** a Fullstack Developer Chall
 | Layer           | Technology                                                            |
 | --------------- | --------------------------------------------------------------------- |
 | **Database**    | 🐘 PostgreSQL LTS (via Docker)                                        |
-| **Backend API** | ⚙️ ASP.NET Core (.NET 9)                                              |
+| **Backend API** | ⚙️ Kotlin + Spring Boot (Clean Architecture) & ASP.NET Core (.NET 9)    |
 | **Frontend**    | ⚡ Next.js 15 with React 19                                           |
 | **UI**          | 🎨 Tailwind Plus (UI blocks) (https://tailwindcss.com/plus/ui-blocks) |
 | **Container**   | 🐳 Docker (via Docker Compose)                                        |
@@ -70,6 +70,18 @@ cd backend
 docker compose up
 ```
 
+#### **Run the Kotlin API (alternative backend)**
+
+```bash
+cd backend
+```
+
+```bash
+./gradlew bootRun
+```
+
+Swagger UI: <http://localhost:8080/swagger-ui>
+
 #### **Run the API (in a new terminal)**
 
 ```bash
@@ -104,10 +116,17 @@ npm run dev --watch
 
 ### 3️⃣ Running Backend Unit Tests
 
-#### **From the root folder:**
+#### **.NET API tests:**
 
 ```bash
 dotnet test backend/tests/VipersECommerceApi.UnitTests/VipersECommerceApi.UnitTests.csproj
+```
+
+#### **Kotlin API tests:**
+
+```bash
+cd backend
+./gradlew test
 ```
 
 ### 4️⃣ Stopping the Database (when you finish to use it)
@@ -118,7 +137,8 @@ docker compose down
 
 ### 📌 Useful Info
 
-- Backend API: https://localhost:8080/api (check launchSettings.json for ports)
+- Kotlin Backend API: http://localhost:8080/api (Spring Boot)
+- .NET Backend API: https://localhost:8080/api (check launchSettings.json for ports)
 
 - Frontend UI: http://localhost:3000
 

@@ -13,14 +13,17 @@ services:
 
   backend:
     build:
-      context: ./backend/VipersECommerceApi
+      context: ./backend
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
     depends_on:
       - db
     environment:
-      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=vipersdb;Username=vipers;Password=vipers123"
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/vipersdb"
+      SPRING_DATASOURCE_USERNAME: vipers
+      SPRING_DATASOURCE_PASSWORD: vipers123
 
   frontend:
     build:
